@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+
+<section class="auth-box">
+    <h1>{{ "Create Account" if mode == "register" else "Welcome Back" }}</h1>
+    <p>{{ "Register to start using VitalFin AI" if mode == "register" else "Login to your account" }}</p>
+
+    <form method="POST">
+        {% if mode == "register" %}
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+        {% endif %}
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">
+            {{ "Register" if mode == "register" else "Login" }}
+        </button>
+    </form>
+
+    {% if mode == "register" %}
+    <p>Already have an account? <a href="/login">Login</a></p>
+    {% else %}
+    <p>New user? <a href="/register">Create account</a></p>
+    {% endif %}
+</section>
+
+{% endblock %}
