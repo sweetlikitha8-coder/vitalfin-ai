@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · VitalFin AI{% endblock %}
+
+{% block body %}
+<main class="dash">
+    <h2>Hello, {{ name }}</h2>
+
+    <div class="tabs">
+        <button class="on" data-t="health">Health risk</button>
+        <button data-t="money">Expenses &amp; budget</button>
+    </div>
+
+    <section id="health" class="tab">
+        <div class="two">
+            <form id="hform" class="card">
+                <h3>Health check</h3>
+
+                <div class="fields">
+                    <label>Age
+                        <input name="age" type="number" value="35" required>
+                    </label>
+                    <label>BMI
+                        <input name="bmi" type="number" step="0.1" value="25" required>
+                    </label>
+                    <label>Systolic BP
+                        <input name="systolic" type="number" value="120" required>
+                    </label>
+                    <label>Glucose (mg/dL)
+                        <input name="glucose" type="number" value="95" required>
+                    </label>
+                    <label>Cholesterol
+                        <input name="cholesterol" type="number" value="185" required>
+                    </label>
+                    <label>Sleep (hours)
+                        <input name="sleep" type="number" step="0.5" value="7" required>
+                    </label>
+                    <label>Smoker
+                        <select name="smoker">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </label>
+                    <label>Activity
+                        <select name="activity">
+                            <option value="0">None</option>
+                            <option value="1">Light</option>
+                            <option value="2" selected>Regular</option>
+                            <option value="3">Very active</option>
+                        </select>
+                    </label>
+                </div>
+
+                <button class="btn big" type="submit">Analyse my health</button>
+                <p id="herr" class="flash" hidden></p>
+            </form>
+
+            <div class="card" id="result">
+                <h3>Result</h3>
+                <p class="muted">Fill the form and press Analyse. Your risk, cost forecast and advice appear here.</p>
+            </div>
+        </div>
+
+        <div class="two">
+            <div class="card">
+                <h3>Risk probabilities</h3>
+                <canvas id="cProb"></canvas>
+            </div>
+            <div class="card">
+                <h3>What mattered most</h3>
+                <canvas id="cImp"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Your high-risk probability over time</h3>
+            <canvas id="cHist" height="90"></canvas>
+        </div>
+
+        <p class="muted">
+            Models: Random Forest ({{ m.accuracy }}% accuracy) ·
+            Gradient Boosting (R² {{ m.r2 }}), trained on synthetic data.
+        </p>
+    </section>
+
+    <section id="money" class="tab" hidden>
+        <div class="kpis" id="kpis"></div>
+
+        <div class="two">
+            <form id="eform" class="card">
+                <h3>Add expense</h3>
+
+                <label>Category
+                    <select name="category">
+                        <option>Medical</option>
+                        <option>Food</option>
+                        <option>Rent</option>
+                        <option>Transport</option>
+                        <option>Fitness</option>
+                        <option>Shopping</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label>Amount (Rs.)
+                    <input name="amount" type="number" step="0.01" required>
+                </label>
+
+                <label>Date
+                    <input name="day" type="date">
+                </label>
+
+                <label>Note
+                    <input name="note" maxlength="80">
+                </label>
+
+                <button class="btn big" type="submit">Save expense</button>
+                <p id="eerr" class="flash" hidden></p>
+
+                <label>Monthly budget (Rs.)
+                    <input id="budget" type="number">
+                </label>
+                <button type="button" id="bsave" class="ghost">Update budget</button>
+            </form>
+
+            <div class="card">
+                <h3>Recommendations</h3>
+                <ul id="advice"></ul>
+                <h3>This month by category</h3>
+                <canvas id="cCat"></canvas>
+            </div>
+        </div>
+
+        <div class="two">
+            <div class="card">
+                <h3>Last 6 months</h3>
+                <canvas id="cMon"></canvas>
+            </div>
+            <div class="card">
+                <h3>Recent expenses</h3>
+                <table id="tbl"></table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

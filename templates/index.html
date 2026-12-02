@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero">
+ <div>
+  <h1>Your health and your money are one budget.</h1>
+  <p>VitalFin AI predicts your health risk with a Random Forest model, estimates your yearly medical bill with Gradient Boosting, and folds that cost into a monthly budget you can actually track.</p>
+  <a class="btn big" href="/register">Create free account</a> <a class="ghost" href="/login">I already have one</a>
+ </div>
+ <svg viewBox="0 0 600 220" class="line" aria-hidden="true">
+  <path d="M0 120 H80 L100 120 L115 40 L135 190 L155 120 H230 L250 120 L265 70 L285 160 L305 120 H350 L400 100 L440 110 L490 60 L540 70 L600 20" />
+ </svg>
+</section>
+<section class="grid3">
+ <article><h3>Health risk, explained</h3><p>Enter eight everyday measurements. Get a Low, Moderate or High risk class with probabilities and the factors that mattered most.</p></article>
+ <article><h3>Medical cost forecast</h3><p>A regression model turns the same inputs into an estimated yearly and monthly healthcare cost in rupees.</p></article>
+ <article><h3>Budget that listens</h3><p>Log expenses, set a monthly limit and see a forecast. Your predicted medical cost becomes a recommended reserve.</p></article>
+</section>
+<section class="stats"><div><b>{{ m.accuracy }}%</b> classifier accuracy on held-out data</div><div><b>{{ m.r2 }}</b> R² score of the cost model</div><div><b>4,000</b> training records</div></section>
+{% endblock %}

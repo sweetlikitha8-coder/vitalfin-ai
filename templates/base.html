@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}AI in Healthcare &amp; Finance{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<header class="nav"><a class="brand" href="/">VitalFin<span>AI</span></a>
+<nav>{% if session.uid %}<a href="/dashboard">Dashboard</a><a href="/logout">Log out</a>
+{% else %}<a href="/login">Log in</a><a class="btn" href="/register">Get started</a>{% endif %}</nav></header>
+{% block body %}{% endblock %}
+<footer>VitalFin AI · Engineering college project · Predictions are educational, not medical or financial advice.</footer>
+</body></html>
